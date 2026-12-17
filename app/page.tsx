@@ -7,10 +7,16 @@ const SKILLS = {
     "FastAPI",
     "Node.js",
   ],
-  "Data & ML": [
+  "AI & Data": [
+    "Claude API",
+    "OpenAI API",
+    "LLM Evals",
+    "RAG",
     "PostgreSQL",
     "pgvector",
-    "OpenAI API",
+    "DuckDB",
+    "SQL / T-SQL",
+    "Microsoft Fabric",
     "LangChain",
     "Pandas",
     "Scikit-learn",
@@ -19,6 +25,7 @@ const SKILLS = {
   ],
   Infrastructure: [
     "AWS",
+    "Render",
     "Docker",
     "Railway",
     "Vercel",
@@ -27,6 +34,161 @@ const SKILLS = {
     "CI/CD",
   ],
 };
+
+type Project = {
+  repo: string
+  title: string
+  kind: string
+  summary: string
+  image?: { src: string; alt: string }
+  features?: { icon: string; title: string; desc: string }[]
+  tags: string[]
+  accent?: "emerald" | "violet"
+}
+
+const PROJECTS: Project[] = [
+  {
+    repo: "shift-companion",
+    title: "Shift Companion",
+    kind: "Voice-first AI Assistant · Product Prototype",
+    summary:
+      "A multimodal companion for ride-hail drivers that is proactive, safe to use while driving, and grounded in data. It speaks up at the right moment (events letting out, busier zones, breaks, earnings goal), answers by voice in two sentences or less while moving, and never acts without a spoken \u201cyes.\u201d Every number it says is checked against the data before the driver hears it.",
+    image: {
+      src: "https://raw.githubusercontent.com/bhattaraisubal-eng/shift-companion/main/docs/demo.gif",
+      alt: "Demo: a proactive event tip on a street map heatmap, driving mode speaking the tip, a voice answer with confidence and source, a spoken yes, a route along streets, and the trip pay explanation",
+    },
+    features: [
+      { icon: "\u2713", title: "Grounded Answers", desc: "Claude tool calling over DuckDB; every number in an answer must appear in that turn's tool output, or it retries and then says it doesn't know" },
+      { icon: "\u2234", title: "Evals: 24/24", desc: "24-question golden set covering groundedness, low-confidence zones, driving-mode length, empty results and out-of-scope requests" },
+      { icon: "\u25B6", title: "Safe While Driving", desc: "Voice-only mode, short answers, one nudge at a time, and spoken yes/no confirmation parsed by code, never by the model" },
+      { icon: "\u2261", title: "Product Thinking", desc: "One-pager with hypotheses, metrics and guardrails, an A/B + switchback experiment plan, marketplace risks, and graceful fallback when the AI is down" },
+    ],
+    tags: ["Python", "FastAPI", "DuckDB", "Claude API", "React", "TypeScript", "Web Speech API", "Leaflet", "Evals"],
+  },
+  {
+    repo: "fee-billing-migration-poc",
+    title: "Advisory Fee Billing Migration",
+    kind: "Alteryx \u2192 SQL / Microsoft Fabric",
+    summary:
+      "Migrated an undocumented Alteryx fee-billing workflow to SQL and proved parity account by account before cutover. Every dollar of the $94,239 difference between legacy and rebuild traces to a specific, documented decision, with zero unexplained variances.",
+    features: [
+      { icon: "\u2261", title: "Account-level Parity", desc: "Legacy and rebuild run on identical inputs and reconciled per account; every variance attributed to a cause" },
+      { icon: "\u26A0", title: "Six Defects Surfaced", desc: "An exceptions report that could never populate, non-monotonic tier pricing, a $2.45M client never invoiced, a double-billed account, and more" },
+      { icon: "\u2192", title: "Fabric Target Design", desc: "Lakehouse + Warehouse with T-SQL stored procedures, mapping all 13 Alteryx tools; logic verified locally to the cent" },
+      { icon: "\u25B6", title: "Repeatable Process", desc: "Seven-step migration loop with gates that send failures back to the step that can fix them" },
+    ],
+    tags: ["SQL", "T-SQL", "Microsoft Fabric", "Python", "SQLite", "Alteryx", "Data Reconciliation"],
+  },
+  {
+    repo: "sec-intelligence-system",
+    title: "SEC Filing Intelligence Engine",
+    kind: "Full-Stack RAG System",
+    summary:
+      "AI-powered retrieval-augmented generation system for querying SEC EDGAR filings using natural language. Covers the top 10 S&P 500 companies with 1M+ structured XBRL data points and semantic vector search across 10-K and 10-Q filings from 2010 to present.",
+    features: [
+      { icon: "\u2192", title: "5-Way Query Routing", desc: "Intelligent classification routes queries to metric lookup, timeseries, narrative search, hybrid, or full statement retrieval" },
+      { icon: "\u2261", title: "Vector + Relational Retrieval", desc: "pgvector cosine similarity search with cross-encoder reranking, combined with structured XBRL financial data" },
+      { icon: "\u2234", title: "Confidence Scoring", desc: "0-100 confidence with 5 weighted signals: retrieval quality, source coverage, cross-source agreement, citations, recency" },
+      { icon: "\u25B6", title: "Real-time Streaming", desc: "SSE streaming with live classification display, retrieval plan animation, and progressive answer generation" },
+    ],
+    tags: ["Python", "FastAPI", "React", "PostgreSQL", "pgvector", "OpenAI", "XBRL", "SSE Streaming", "Railway", "Vercel"],
+  },
+  {
+    repo: "techfeed",
+    title: "Techfeed",
+    kind: "Personal Tech Content Feed",
+    summary:
+      "One feed for the tech content I follow: videos, Shorts, podcasts and blogs in tabs, with search, channel filters, saved and seen items, an in-page YouTube and Spotify player, and a swipeable Shorts viewer. Deployed on Render.",
+    tags: ["Python", "FastAPI", "React", "Render"],
+  },
+]
+
+function ProjectCard({ p }: { p: Project }) {
+  const accent = p.accent === "violet" ? "text-violet-400/80" : "text-emerald-400/80"
+  return (
+    <a
+      href={`https://github.com/bhattaraisubal-eng/${p.repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mega-card block rounded-[0.875rem] glass p-0 group cursor-pointer"
+    >
+      {/* Terminal titlebar */}
+      <div className="flex items-center justify-between px-6 py-3 border-b border-white/[0.04]">
+        <div className="terminal-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="text-xs font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors">
+          {p.repo}
+        </span>
+        <div className="flex items-center gap-1.5 text-zinc-500 group-hover:text-emerald-400 transition-colors">
+          <GithubIcon className="h-4 w-4" />
+          <span className="text-xs font-mono">GitHub</span>
+          <ExternalIcon className="arrow-slide h-3.5 w-3.5" />
+        </div>
+      </div>
+
+      {/* Card body */}
+      <div className="p-8">
+        <div className={p.image ? "flex flex-col md:flex-row gap-8" : ""}>
+          <div className="flex-1 min-w-0">
+            <div className="mb-5">
+              <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                {p.title}
+              </h3>
+              <p className="text-sm text-zinc-600 mt-1 font-mono">&gt; {p.kind}</p>
+            </div>
+
+            <p className="text-zinc-400 leading-relaxed mb-8 max-w-3xl">{p.summary}</p>
+
+            {p.features && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                {p.features.map((item) => (
+                  <div
+                    key={item.title}
+                    className="feature-cell rounded-lg border border-white/[0.04] bg-white/[0.015] p-4 group-hover:border-white/[0.08] transition-all"
+                  >
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <span className={`${accent} text-lg leading-none`}>{item.icon}</span>
+                      <h4 className="text-sm font-semibold text-white">{item.title}</h4>
+                    </div>
+                    <p className="text-xs text-zinc-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              {p.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="holo-tag relative px-2.5 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-mono text-zinc-500"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {p.image && (
+            <div className="shrink-0 self-center md:self-start">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.image.src}
+                alt={p.image.alt}
+                width={240}
+                height={519}
+                loading="lazy"
+                className="w-[240px] h-auto rounded-2xl border border-white/[0.06] shadow-2xl shadow-black/40"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </a>
+  )
+}
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -337,8 +499,8 @@ export default function Home() {
               <span className="gradient-text">Subal Bhattarai</span>
             </h1>
             <p className="text-lg gradient-text-subtle max-w-xl leading-relaxed mb-8 animate-fade-up animate-delay-2 cursor-blink">
-              I am a Systems Analyst who loves math, finance, and AI.
-              Looking for opportunities at the intersection of it
+              I build AI products that are grounded, safe, and useful, at the
+              intersection of math, finance, and AI.
             </p>
             <div className="flex items-center gap-4 animate-fade-up animate-delay-3">
               <a
@@ -380,114 +542,11 @@ export default function Home() {
             Projects
           </h2>
 
-          <a
-            href="https://github.com/bhattaraisubal-eng/sec-intelligence-system"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mega-card block rounded-[0.875rem] glass p-0 group cursor-pointer"
-          >
-            {/* Terminal titlebar */}
-            <div className="flex items-center justify-between px-6 py-3 border-b border-white/[0.04]">
-              <div className="terminal-dots">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="text-xs font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors">
-                sec-intelligence-system
-              </span>
-              <div className="flex items-center gap-1.5 text-zinc-500 group-hover:text-emerald-400 transition-colors">
-                <GithubIcon className="h-4 w-4" />
-                <span className="text-xs font-mono">GitHub</span>
-                <ExternalIcon className="arrow-slide h-3.5 w-3.5" />
-              </div>
-            </div>
-
-            {/* Card body */}
-            <div className="p-8">
-              <div className="mb-5">
-                <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-                  SEC Filing Intelligence Engine
-                </h3>
-                <p className="text-sm text-zinc-600 mt-1 font-mono">
-                  &gt; Full-Stack RAG System
-                </p>
-              </div>
-
-              <p className="text-zinc-400 leading-relaxed mb-8 max-w-3xl">
-                AI-powered retrieval-augmented generation system for querying SEC
-                EDGAR filings using natural language. Covers the top 10 S&amp;P
-                500 companies with 1M+ structured XBRL data points and semantic
-                vector search across 10-K and 10-Q filings from 2010 to present.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                {[
-                  {
-                    icon: "\u2192",
-                    title: "5-Way Query Routing",
-                    desc: "Intelligent classification routes queries to metric lookup, timeseries, narrative search, hybrid, or full statement retrieval",
-                  },
-                  {
-                    icon: "\u2261",
-                    title: "Vector + Relational Retrieval",
-                    desc: "pgvector cosine similarity search with cross-encoder reranking, combined with structured XBRL financial data",
-                  },
-                  {
-                    icon: "\u2234",
-                    title: "Confidence Scoring",
-                    desc: "0-100 confidence with 5 weighted signals: retrieval quality, source coverage, cross-source agreement, citations, recency",
-                  },
-                  {
-                    icon: "\u25B6",
-                    title: "Real-time Streaming",
-                    desc: "SSE streaming with live classification display, retrieval plan animation, and progressive answer generation",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="feature-cell rounded-lg border border-white/[0.04] bg-white/[0.015] p-4 group-hover:border-white/[0.08] transition-all"
-                  >
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <span className="text-emerald-400/80 text-lg leading-none">{item.icon}</span>
-                      <h4 className="text-sm font-semibold text-white">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <p className="text-xs text-zinc-500 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Python",
-                  "FastAPI",
-                  "React",
-                  "PostgreSQL",
-                  "pgvector",
-                  "OpenAI",
-                  "XBRL",
-                  "SSE Streaming",
-                  "Railway",
-                  "Vercel",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="holo-tag relative px-2.5 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-mono text-zinc-500"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </a>
-
-          <p className="text-sm text-zinc-700 mt-8 text-center font-mono">
-            More projects coming soon.
-          </p>
+          <div className="flex flex-col gap-8">
+            {PROJECTS.map((p) => (
+              <ProjectCard key={p.repo} p={p} />
+            ))}
+          </div>
         </div>
       </section>
 

@@ -13,14 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Subal Bhattarai | Systems Analyst & AI Engineer",
+  title: "Subal Bhattarai | AI Products & Engineering",
   description:
-    "Portfolio of Subal Bhattarai — Systems Analyst with a passion for ML and AI projects. Building intelligent systems with real-world impact.",
+    "Portfolio of Subal Bhattarai: grounded, safe, useful AI products at the intersection of math, finance, and AI.",
   authors: [{ name: "Subal Bhattarai" }],
   openGraph: {
-    title: "Subal Bhattarai | Systems Analyst & AI Engineer",
+    title: "Subal Bhattarai | AI Products & Engineering",
     description:
-      "Portfolio of Subal Bhattarai — Systems Analyst with a passion for ML and AI projects.",
+      "Grounded, safe, useful AI products at the intersection of math, finance, and AI.",
     type: "website",
   },
 };
