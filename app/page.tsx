@@ -126,131 +126,99 @@ const PROJECTS: Project[] = [
 ]
 
 
-const btn = "inline-flex items-center gap-2 px-5 py-3 rounded-xl border-2 border-[#111] font-bold text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111] active:translate-y-0 active:shadow-none"
-
-function GithubIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" />
-    </svg>
-  )
-}
-
-function Arrow() {
-  return <span aria-hidden="true">&rarr;</span>
-}
-
-function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean }) {
-  return (
-    <article
-      className="rounded-3xl border-2 border-[#111] shadow-[6px_6px_0_#111] overflow-hidden h-full flex flex-col"
-      style={{ background: p.color, color: p.ink }}
-    >
-      <div className={`p-7 md:p-10 flex-1 flex ${featured ? "flex-col lg:flex-row gap-10" : "flex-col"}`}>
-        <div className="flex-1 min-w-0 flex flex-col">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-80 mb-3">{p.kind}</p>
-          <h3 className={`${featured ? "text-4xl md:text-6xl" : "text-3xl"} font-black tracking-tight leading-[0.95] mb-5`}>
-            {p.live ? <a href={p.live} target="_blank" rel="noopener noreferrer" className="hover:underline decoration-4 underline-offset-4">{p.title}</a> : p.title}
-          </h3>
-          <p className={`${featured ? "text-lg" : "text-base"} leading-relaxed mb-6 max-w-2xl font-medium`}>{p.summary}</p>
-
-          <div className="mt-auto">
-            <div className="flex flex-wrap gap-3">
-              {p.live && (
-                <a href={p.live} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#111] text-white`}>
-                  Open app <Arrow />
-                </a>
-              )}
-              {p.demo && (
-                <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#111] text-white`}>
-                  &#9654; Watch demo
-                </a>
-              )}
-              <a href={`https://github.com/bhattaraisubal-eng/${p.repo}`} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#FFF8EE] text-[#111]`}>
-                <GithubIcon className="h-4 w-4" /> Source <Arrow />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {featured && p.image && (
-          <a href={p.demo ?? p.image.src} target="_blank" rel="noopener noreferrer" className="shrink-0 self-center lg:self-start" aria-label="Open demo GIF full size">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image.src} alt={p.image.alt} width={260} height={562} loading="lazy"
-              className="w-[260px] h-auto rounded-[28px] border-2 border-[#111] shadow-[6px_6px_0_#111] rotate-2 hover:rotate-0 transition-transform" />
-          </a>
-        )}
-      </div>
-    </article>
-  )
-}
 
 const STEP = 0.9
 const CYCLE = 4.2
 
-function NeuralNet() {
+function NeuralNet({ className = "" }: { className?: string }) {
   const layers = [
-    { x: 40, n: 3, color: "#FFD23F", label: (i: number) => `x${"₁₂₃"[i]}` },
-    { x: 150, n: 4, color: "#2EC4B6" },
-    { x: 260, n: 4, color: "#3D5AFE" },
-    { x: 370, n: 2, color: "#FF6B4A", label: (i: number) => `ŷ${"₁₂"[i]}` },
+    { x: 60, n: 4 }, { x: 260, n: 6 }, { x: 460, n: 6 }, { x: 660, n: 5 }, { x: 860, n: 3 },
   ]
-  const H = 300
+  const H = 520
   const pos = layers.map((l) => Array.from({ length: l.n }, (_, i) => ({ x: l.x, y: (H / (l.n + 1)) * (i + 1) })))
   return (
-    <figure className="w-full max-w-[440px]" aria-label="Diagram of a small neural network">
-      <svg viewBox="0 0 410 300" className="w-full h-auto">
-        {pos.slice(0, -1).map((col, li) =>
-          col.flatMap((a, ai) =>
-            pos[li + 1].map((b, bi) => (
-              <line key={`${li}-${ai}-${bi}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                stroke="#111" strokeWidth={1.5} strokeOpacity={0.55} className="nn-edge"
-                style={{ animationDelay: `${(li * 7 + ai * 3 + bi) * 0.12}s` }} />
-            ))
-          )
-        )}
-        {pos.slice(0, -1).map((col, li) =>
-          col.flatMap((a, ai) =>
-            pos[li + 1].map((b, bi) =>
-              (ai + bi + li) % 2 === 0 ? (
-                <circle key={`sig-${li}-${ai}-${bi}`} r={4.5} fill="#FF6B4A" stroke="#111" strokeWidth={1.5} className="nn-signal" opacity={0}>
-                  <animateMotion dur={`${CYCLE}s`} repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes={`0;${(li * STEP) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} calcMode="linear" path={`M${a.x},${a.y} L${b.x},${b.y}`} />
-                  <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${((li + 1) * STEP - 0.05) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} />
-                </circle>
-              ) : null
-            )
-          )
-        )}
-        {pos.map((col, li) =>
-          col.map((c, i) => (
-            <g key={`${li}-${i}`}>
-              <circle cx={c.x} cy={c.y} r={17} fill="none" stroke={layers[li].color} strokeWidth={3} opacity={0} className="nn-signal">
-                <animate attributeName="r" dur={`${CYCLE}s`} repeatCount="indefinite" values="17;17;28;17" keyTimes={`0;${(li * STEP) / CYCLE};${Math.min((li * STEP + 0.5) / CYCLE, 0.99)};1`} />
-                <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${Math.min((li * STEP + 0.5) / CYCLE, 0.99)};1`} />
-              </circle>
-              <circle cx={c.x} cy={c.y} r={17} fill={layers[li].color} stroke="#111" strokeWidth={2.5} />
-              {layers[li].label && (
-                <text x={c.x} y={c.y + 5} textAnchor="middle" fontSize="14" fontWeight="800" fill="#111" fontFamily="Georgia, serif" fontStyle="italic">
-                  {layers[li].label!(i)}
-                </text>
-              )}
-            </g>
+    <svg viewBox="0 0 920 520" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
+      {pos.slice(0, -1).map((col, li) =>
+        col.flatMap((a, ai) =>
+          pos[li + 1].map((b, bi) => (
+            <line key={`${li}-${ai}-${bi}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#5B7FA6" strokeWidth={1} strokeOpacity={0.5} />
           ))
-        )}
-      </svg>
-    </figure>
+        )
+      )}
+      {pos.slice(0, -1).map((col, li) =>
+        col.flatMap((a, ai) =>
+          pos[li + 1].map((b, bi) =>
+            (ai * 3 + bi + li) % 4 === 0 ? (
+              <circle key={`s-${li}-${ai}-${bi}`} r={3.5} fill="#FFD23F" className="nn-signal" opacity={0}>
+                <animateMotion dur={`${CYCLE}s`} repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes={`0;${(li * STEP) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} calcMode="linear" path={`M${a.x},${a.y} L${b.x},${b.y}`} />
+                <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${((li + 1) * STEP - 0.05) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} />
+              </circle>
+            ) : null
+          )
+        )
+      )}
+      {pos.map((col, li) =>
+        col.map((c, i) => (
+          <g key={`${li}-${i}`}>
+            <circle cx={c.x} cy={c.y} r={9} fill="none" stroke="#FFD23F" strokeWidth={2} opacity={0} className="nn-signal">
+              <animate attributeName="r" dur={`${CYCLE}s`} repeatCount="indefinite" values="9;9;22;9" keyTimes={`0;${(li * STEP) / CYCLE};${Math.min((li * STEP + 0.6) / CYCLE, 0.99)};1`} />
+              <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;0.8;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${Math.min((li * STEP + 0.6) / CYCLE, 0.99)};1`} />
+            </circle>
+            <circle cx={c.x} cy={c.y} r={9} fill="#0E1520" stroke="#7FA3C8" strokeWidth={2} />
+          </g>
+        ))
+      )}
+    </svg>
   )
 }
 
-function SectionTitle({ n, math, children }: { n: string; math: React.ReactNode; children: React.ReactNode }) {
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8A97A6]">{children}</p>
+}
+
+const THUMB_BG: Record<string, string> = {
+  "fee-billing-migration-poc": "from-[#1B2A3A] to-[#0E1520]",
+  "sec-intelligence-system": "from-[#1D2440] to-[#0E1520]",
+  techfeed: "from-[#173232] to-[#0E1520]",
+}
+
+function Thumb({ p }: { p: Project }) {
+  if (p.image)
+    return (
+      <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,#1B2A3A_0%,#0E1520_70%)] flex items-center justify-center py-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.image.src} alt={p.image.alt} loading="lazy" className="h-full w-auto rounded-2xl border border-white/10 shadow-2xl shadow-black/60" />
+      </div>
+    )
   return (
-    <div className="mb-10">
-      <h2 className="flex items-baseline gap-4 text-4xl md:text-6xl font-black tracking-tight">
-        <span className="text-lg md:text-xl font-bold text-[#FF6B4A]">{n}</span>
-        {children}
-      </h2>
-      <p className="mt-2 ml-10 md:ml-12 font-serif italic text-lg text-[#555]">{math}</p>
+    <div className={`w-full h-full bg-gradient-to-br ${THUMB_BG[p.repo] ?? "from-[#1B2A3A] to-[#0E1520]"} flex items-end p-6`}>
+      <span className="text-4xl font-extrabold uppercase leading-[0.9] tracking-tight text-[#E2EDF4]/90">
+        {p.title.split(" ").slice(0, 2).join(" ")}
+      </span>
     </div>
+  )
+}
+
+function WorkCard({ p, big = false }: { p: Project; big?: boolean }) {
+  const primary = p.live ?? p.demo
+  return (
+    <article className={`group ${big ? "md:col-span-3" : ""}`}>
+      <a href={primary ?? `https://github.com/bhattaraisubal-eng/${p.repo}`} target="_blank" rel="noopener noreferrer"
+        className={`block overflow-hidden rounded-lg border border-white/10 bg-[#0E1520] ${big ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[16/10]"}`}>
+        <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
+          <Thumb p={p} />
+        </div>
+      </a>
+      <div className="mt-4">
+        <h3 className={`${big ? "text-2xl" : "text-lg"} font-bold text-[#E2EDF4]`}>{p.title}</h3>
+        <p className="mt-1 text-sm text-[#8A97A6] leading-relaxed max-w-xl">{p.summary}</p>
+        <div className="mt-3 flex flex-wrap gap-5 text-[11px] font-semibold uppercase tracking-[0.2em]">
+          {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-[#FFD23F] hover:underline">Open app &#8599;</a>}
+          {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-[#FFD23F] hover:underline">Watch demo &#8599;</a>}
+          <a href={`https://github.com/bhattaraisubal-eng/${p.repo}`} target="_blank" rel="noopener noreferrer" className="text-[#8A97A6] hover:text-[#E2EDF4]">Source &#8599;</a>
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -273,65 +241,71 @@ const WRITING = [
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-[#FFF8EE] text-[#111]">
+    <div id="top" className="min-h-screen bg-[#080B10] text-[#E2EDF4]">
       <Nav />
 
       {/* Hero */}
-      <section className="graph-paper px-6 pt-32 pb-20">
-        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-12">
-          <div className="flex-1 min-w-0">
-          <p className="inline-block mb-6 px-4 py-1.5 rounded-full bg-[#FFD23F] border-2 border-[#111] text-sm font-bold">
-            Hi, I&apos;m Subal
-          </p>
-          <h1 className="text-[clamp(2.75rem,6.5vw,5.75rem)] font-black tracking-tighter leading-[1.04] mb-10">
-            I build AI products that are{" "}
-            <span className="bg-[#FF6B4A] px-2 rounded-xl [box-decoration-break:clone]">grounded</span>,{" "}
-            <span className="bg-[#2EC4B6] px-2 rounded-xl [box-decoration-break:clone]">safe</span>, and{" "}
-            <span className="bg-[#FFD23F] px-2 rounded-xl [box-decoration-break:clone]">useful</span>.
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16 overflow-hidden">
+        <NeuralNet className="absolute inset-0 w-full h-full opacity-90" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,11,16,0.7)_0%,rgba(8,11,16,0.85)_75%)]" />
+        <div className="relative z-10 text-center">
+          <Label>I build AI products that are</Label>
+          <h1 className="mt-6 text-[clamp(3.5rem,11vw,9rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em]">
+            Grounded.<br />
+            <span className="text-[#FFD23F]">Safe.</span><br />
+            Useful.
           </h1>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projects" className={`${btn} bg-[#111] text-white`}>View projects <Arrow /></a>
-            {HAS_RESUME && (
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={`${btn} bg-white`}>Résumé (PDF)</a>
-            )}
-            <a href="#contact" className={`${btn} bg-white`}>Contact</a>
-            <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" className={`${btn} bg-white`} aria-label="GitHub">
-              <GithubIcon className="h-4 w-4" /> GitHub
+        </div>
+        <div className="relative z-10 mt-14 w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 items-center gap-8">
+          <p className="text-sm text-[#B8C4D0] leading-relaxed text-center md:text-left">
+            Voice assistants. Data migrations. Retrieval systems.<br />Every number checked against the data.
+          </p>
+          <div className="flex justify-center">
+            <a href="#projects" className="flex h-24 w-24 items-center justify-center rounded-full border border-white/30 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2EDF4] transition-colors hover:border-[#FFD23F] hover:text-[#FFD23F]">
+              Explore<br />the work
             </a>
           </div>
-          </div>
-          <div className="shrink-0 flex justify-center lg:w-[440px] rounded-3xl border-2 border-[#111] bg-white p-6 shadow-[6px_6px_0_#111]">
-            <NeuralNet />
+          <div className="flex justify-center md:justify-end gap-6 text-[11px] font-semibold uppercase tracking-[0.2em]">
+            {HAS_RESUME && <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-[#FFD23F]">Résumé</a>}
+            <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" className="hover:text-[#FFD23F]">GitHub</a>
+            <a href="#contact" className="hover:text-[#FFD23F]">Contact</a>
           </div>
         </div>
       </section>
 
-      {/* Projects */}
-      <section id="projects" className="px-6 py-20 border-t-2 border-[#111]">
+      {/* Work */}
+      <section id="projects" className="px-6 py-24 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="01" math={<>&sum;<sub>i</sub> idea<sub>i</sub> &rarr; shipped</>}>Projects</SectionTitle>
-          <ProjectBlock p={PROJECTS[0]} featured />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {PROJECTS.slice(1).map((p) => (
-              <ProjectBlock key={p.repo} p={p} />
-            ))}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+            <div>
+              <Label>Selected work</Label>
+              <h2 className="mt-3 text-4xl md:text-5xl font-extrabold tracking-tight">
+                Built to be <span className="text-[#FFD23F]">trusted.</span>
+              </h2>
+            </div>
+            <p className="text-sm text-[#8A97A6] max-w-xs">Things I designed, built and measured.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+            <WorkCard p={PROJECTS[0]} big />
+            {PROJECTS.slice(1).map((p) => <WorkCard key={p.repo} p={p} />)}
           </div>
         </div>
       </section>
 
       {/* Research & Writing */}
-      <section id="research" className="px-6 py-20 border-t-2 border-[#111]">
+      <section id="research" className="px-6 py-24 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="02" math={<>&part;(understanding) / &part;t &gt; 0</>}>Research &amp; Writing</SectionTitle>
-          <div className="grid md:grid-cols-2 gap-6">
+          <Label>Research &amp; writing</Label>
+          <h2 className="mt-3 mb-12 text-4xl md:text-5xl font-extrabold tracking-tight">
+            Notes from the <span className="text-[#FFD23F]">bench.</span>
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12">
             {WRITING.map((w) => (
-              <a key={w.href} href={w.href} target="_blank" rel="noopener noreferrer"
-                className="group block rounded-3xl border-2 border-[#111] p-8 shadow-[6px_6px_0_#111] transition-transform hover:-translate-y-1"
-                style={{ background: w.color }}>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] mb-3">{w.label}</p>
-                <h3 className="text-2xl md:text-3xl font-black tracking-tight leading-tight mb-4">{w.title}</h3>
-                <p className="font-medium leading-relaxed mb-6">{w.body}</p>
-                <span className="font-bold underline underline-offset-4 decoration-2">Read it <Arrow /></span>
+              <a key={w.href} href={w.href} target="_blank" rel="noopener noreferrer" className="group block border-t border-white/10 pt-6">
+                <Label>{w.label}</Label>
+                <h3 className="mt-3 text-xl font-bold group-hover:text-[#FFD23F] transition-colors">{w.title}</h3>
+                <p className="mt-2 text-sm text-[#8A97A6] leading-relaxed">{w.body}</p>
+                <span className="mt-4 inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFD23F]">Read &#8599;</span>
               </a>
             ))}
           </div>
@@ -339,20 +313,17 @@ export default function Home() {
       </section>
 
       {/* Skills */}
-      <section id="skills" className="px-6 py-20 border-t-2 border-[#111]">
+      <section id="skills" className="px-6 py-24 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="03" math={<>f : problems &rarr; solutions</>}>Skills</SectionTitle>
-          <div className="grid sm:grid-cols-3 gap-8">
+          <Label>Toolkit</Label>
+          <h2 className="mt-3 mb-12 text-4xl md:text-5xl font-extrabold tracking-tight">
+            What I build <span className="text-[#FFD23F]">with.</span>
+          </h2>
+          <div className="grid sm:grid-cols-3 gap-10">
             {Object.entries(SKILLS).map(([category, items]) => (
               <div key={category}>
-                <h3 className="text-lg font-black mb-4">{category}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((skill) => (
-                    <span key={skill} className="px-3 py-1.5 rounded-full bg-white border-2 border-[#111] text-sm font-semibold">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="text-sm font-bold mb-3">{category}</h3>
+                <p className="text-sm text-[#8A97A6] leading-7">{items.join(" · ")}</p>
               </div>
             ))}
           </div>
@@ -360,21 +331,31 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="px-6 py-24 bg-[#111] text-[#FFF8EE]">
+      <section id="contact" className="px-6 py-28 border-t border-white/10">
         <div className="max-w-6xl mx-auto">
-          <p className="text-lg font-bold text-[#FFD23F] mb-4">04 &middot; Contact <span className="font-serif italic font-normal text-[#FFF8EE]/70 ml-2">lim<sub>t&rarr;&infin;</sub> P(reply) = 1</span></p>
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.95] mb-10">
-            Let&apos;s build something <span className="text-[#FF6B4A]">useful</span>.
+          <Label>Contact</Label>
+          <h2 className="mt-6 text-[clamp(3rem,9vw,7.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em]">
+            Let&apos;s build<br />something <span className="text-[#FFD23F]">useful.</span>
           </h2>
-          <div className="flex flex-wrap gap-3 text-[#111]">
-            <a href={`mailto:${EMAIL}`} className={`${btn} bg-[#FFD23F] border-[#FFD23F]`}>{EMAIL}</a>
-            <CopyEmail email={EMAIL} />
-            <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#FFF8EE]`}>GitHub</a>
-            <a href="https://dev.to/bhattaraisubaleng" target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#FFF8EE]`}>dev.to</a>
+          <div className="mt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <p className="text-sm text-[#8A97A6]">Open to AI product and engineering roles.</p>
+            <div className="flex flex-wrap items-center gap-6">
+              <a href={`mailto:${EMAIL}`} className="text-lg font-semibold hover:text-[#FFD23F]">{EMAIL}</a>
+              <CopyEmail email={EMAIL} />
+            </div>
           </div>
-          <p className="mt-16 text-sm text-[#bbb]">Built by Subal Bhattarai</p>
         </div>
       </section>
+
+      <footer className="px-6 py-8 border-t border-white/10">
+        <div className="max-w-6xl mx-auto flex flex-wrap justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A97A6]">
+          <span>Subal Bhattarai</span>
+          <div className="flex gap-6">
+            <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" className="hover:text-[#E2EDF4]">GitHub</a>
+            <a href="https://dev.to/bhattaraisubaleng" target="_blank" rel="noopener noreferrer" className="hover:text-[#E2EDF4]">dev.to</a>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
