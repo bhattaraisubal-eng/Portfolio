@@ -251,9 +251,7 @@ export default function Home() {
           </p>
         </div>
         <div className="relative z-10 mt-14 w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 items-center gap-8">
-          <p className="text-sm text-[#B8C4D0] leading-relaxed text-center md:text-left">
-            Voice assistants. Retrieval systems. Everyday tools.<br />Every number checked against the data.
-          </p>
+          <div className="hidden md:block" />
           <div className="flex justify-center">
             <a href="#projects" className="flex h-24 w-24 items-center justify-center rounded-full border border-white/30 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2EDF4] transition-colors hover:border-[#FFD23F] hover:text-[#FFD23F]">
               Explore<br />the work

@@ -28,10 +28,7 @@ export default function Nav() {
   return (
     <nav aria-label="Main" className={`fixed top-0 w-full z-50 transition-colors ${scrolled || open ? "bg-[#080B10]/90 backdrop-blur border-b border-white/10" : ""}`}>
       <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="#top" className="leading-tight">
-          <span className="block text-lg font-extrabold uppercase tracking-tight text-[#E2EDF4]">Subal Bhattarai</span>
-          <span className="block text-xs text-[#8A97A6]">AI products, grounded in data</span>
-        </a>
+        <span aria-hidden="true" />
         <div className="hidden sm:flex items-center gap-10 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2EDF4]">
           {LINKS.map((l) => (
             <a key={l.id} href={`#${l.id}`} aria-current={active === l.id ? "true" : undefined}
