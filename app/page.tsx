@@ -139,7 +139,6 @@ function Arrow() {
 }
 
 function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean }) {
-  const light = p.ink === "#FFFFFF"
   return (
     <article
       className="rounded-3xl border-2 border-[#111] shadow-[6px_6px_0_#111] overflow-hidden h-full flex flex-col"
@@ -151,17 +150,9 @@ function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean 
           <h3 className={`${featured ? "text-4xl md:text-6xl" : "text-3xl"} font-black tracking-tight leading-[0.95] mb-5`}>
             {p.title}
           </h3>
-          <ul className="flex flex-wrap gap-2 mb-5" aria-label="Results">
-            {p.impact.map((t) => (
-              <li key={t} className={`px-3 py-1 rounded-full text-xs font-bold border-2 ${light ? "border-white bg-white text-[#3D5AFE]" : "border-[#111] bg-[#111] text-white"}`}>
-                {t}
-              </li>
-            ))}
-          </ul>
           <p className={`${featured ? "text-lg" : "text-base"} leading-relaxed mb-6 max-w-2xl font-medium`}>{p.summary}</p>
 
           <div className="mt-auto">
-            <p className="text-sm font-semibold opacity-90 mb-5">{p.tags.join(" · ")}</p>
             <div className="flex flex-wrap gap-3">
               {p.demo && (
                 <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#111] text-white`}>
