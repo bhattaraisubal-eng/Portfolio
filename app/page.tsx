@@ -202,12 +202,56 @@ function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean 
   )
 }
 
-function SectionTitle({ n, children }: { n: string; children: React.ReactNode }) {
+function NeuralNet() {
+  const layers = [
+    { x: 40, n: 3, color: "#FFD23F", label: (i: number) => `x${"₁₂₃"[i]}` },
+    { x: 150, n: 4, color: "#2EC4B6" },
+    { x: 260, n: 4, color: "#3D5AFE" },
+    { x: 370, n: 2, color: "#FF6B4A", label: (i: number) => `ŷ${"₁₂"[i]}` },
+  ]
+  const H = 300
+  const pos = layers.map((l) => Array.from({ length: l.n }, (_, i) => ({ x: l.x, y: (H / (l.n + 1)) * (i + 1) })))
   return (
-    <h2 className="flex items-baseline gap-4 text-4xl md:text-6xl font-black tracking-tight mb-10">
-      <span className="text-lg md:text-xl font-bold text-[#FF6B4A]">{n}</span>
-      {children}
-    </h2>
+    <figure className="w-full max-w-[440px]" aria-label="Diagram of a small neural network">
+      <svg viewBox="0 0 410 300" className="w-full h-auto">
+        {pos.slice(0, -1).map((col, li) =>
+          col.flatMap((a, ai) =>
+            pos[li + 1].map((b, bi) => (
+              <line key={`${li}-${ai}-${bi}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+                stroke="#111" strokeWidth={1.5} strokeOpacity={0.55} className="nn-edge"
+                style={{ animationDelay: `${(li * 7 + ai * 3 + bi) * 0.12}s` }} />
+            ))
+          )
+        )}
+        {pos.map((col, li) =>
+          col.map((c, i) => (
+            <g key={`${li}-${i}`}>
+              <circle cx={c.x} cy={c.y} r={17} fill={layers[li].color} stroke="#111" strokeWidth={2.5} />
+              {layers[li].label && (
+                <text x={c.x} y={c.y + 5} textAnchor="middle" fontSize="14" fontWeight="800" fill="#111" fontFamily="Georgia, serif" fontStyle="italic">
+                  {layers[li].label!(i)}
+                </text>
+              )}
+            </g>
+          ))
+        )}
+      </svg>
+      <figcaption className="mt-3 text-center font-serif italic text-sm sm:text-lg whitespace-nowrap">
+        &#375; = &sigma;(W<sub>3</sub>&thinsp;&sigma;(W<sub>2</sub>&thinsp;&sigma;(W<sub>1</sub>x + b<sub>1</sub>) + b<sub>2</sub>) + b<sub>3</sub>)
+      </figcaption>
+    </figure>
+  )
+}
+
+function SectionTitle({ n, math, children }: { n: string; math: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="mb-10">
+      <h2 className="flex items-baseline gap-4 text-4xl md:text-6xl font-black tracking-tight">
+        <span className="text-lg md:text-xl font-bold text-[#FF6B4A]">{n}</span>
+        {children}
+      </h2>
+      <p className="mt-2 ml-10 md:ml-12 font-serif italic text-lg text-[#555]">{math}</p>
+    </div>
   )
 }
 
@@ -234,12 +278,13 @@ export default function Home() {
       <Nav />
 
       {/* Hero */}
-      <section className="px-6 pt-32 pb-20">
-        <div className="max-w-6xl mx-auto">
+      <section className="graph-paper px-6 pt-32 pb-20">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center gap-12">
+          <div className="flex-1 min-w-0">
           <p className="inline-block mb-6 px-4 py-1.5 rounded-full bg-[#FFD23F] border-2 border-[#111] text-sm font-bold">
             Hi, I&apos;m Subal
           </p>
-          <h1 className="text-[clamp(3rem,9vw,7.5rem)] font-black tracking-tighter leading-[1.04] mb-8">
+          <h1 className="text-[clamp(2.75rem,6.5vw,5.75rem)] font-black tracking-tighter leading-[1.04] mb-8">
             I build AI products that are{" "}
             <span className="bg-[#FF6B4A] px-2 rounded-xl [box-decoration-break:clone]">grounded</span>,{" "}
             <span className="bg-[#2EC4B6] px-2 rounded-xl [box-decoration-break:clone]">safe</span>, and{" "}
@@ -258,13 +303,17 @@ export default function Home() {
               <GithubIcon className="h-4 w-4" /> GitHub
             </a>
           </div>
+          </div>
+          <div className="shrink-0 flex justify-center lg:w-[440px] rounded-3xl border-2 border-[#111] bg-white p-6 shadow-[6px_6px_0_#111]">
+            <NeuralNet />
+          </div>
         </div>
       </section>
 
       {/* Projects */}
       <section id="projects" className="px-6 py-20 border-t-2 border-[#111]">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="01">Projects</SectionTitle>
+          <SectionTitle n="01" math={<>&sum;<sub>i</sub> idea<sub>i</sub> &rarr; shipped</>}>Projects</SectionTitle>
           <ProjectBlock p={PROJECTS[0]} featured />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {PROJECTS.slice(1).map((p) => (
@@ -277,7 +326,7 @@ export default function Home() {
       {/* Research & Writing */}
       <section id="research" className="px-6 py-20 border-t-2 border-[#111]">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="02">Research &amp; Writing</SectionTitle>
+          <SectionTitle n="02" math={<>&part;(understanding) / &part;t &gt; 0</>}>Research &amp; Writing</SectionTitle>
           <div className="grid md:grid-cols-2 gap-6">
             {WRITING.map((w) => (
               <a key={w.href} href={w.href} target="_blank" rel="noopener noreferrer"
@@ -296,7 +345,7 @@ export default function Home() {
       {/* Skills */}
       <section id="skills" className="px-6 py-20 border-t-2 border-[#111]">
         <div className="max-w-6xl mx-auto">
-          <SectionTitle n="03">Skills</SectionTitle>
+          <SectionTitle n="03" math={<>f : problems &rarr; solutions</>}>Skills</SectionTitle>
           <div className="grid sm:grid-cols-3 gap-8">
             {Object.entries(SKILLS).map(([category, items]) => (
               <div key={category}>
@@ -317,7 +366,7 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="px-6 py-24 bg-[#111] text-[#FFF8EE]">
         <div className="max-w-6xl mx-auto">
-          <p className="text-lg font-bold text-[#FFD23F] mb-4">04 &middot; Contact</p>
+          <p className="text-lg font-bold text-[#FFD23F] mb-4">04 &middot; Contact <span className="font-serif italic font-normal text-[#FFF8EE]/70 ml-2">lim<sub>t&rarr;&infin;</sub> P(reply) = 1</span></p>
           <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.95] mb-10">
             Let&apos;s build something <span className="text-[#FF6B4A]">useful</span>.
           </h2>

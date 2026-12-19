@@ -531,3 +531,19 @@ a:focus-visible, button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ═══ MATHY ═══ */
+.graph-paper {
+  background-color: #FFF8EE;
+  background-image:
+    linear-gradient(rgba(17,17,17,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,17,17,0.07) 1px, transparent 1px),
+    linear-gradient(rgba(17,17,17,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17,17,17,0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+.nn-edge { animation: nn-pulse 3.2s ease-in-out infinite; }
+@keyframes nn-pulse {
+  0%, 100% { stroke-opacity: 0.25; }
+  50% { stroke-opacity: 0.9; stroke: #FF6B4A; }
+}
