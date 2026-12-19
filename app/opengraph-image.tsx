@@ -19,7 +19,7 @@ export default function OG() {
           AI products that are grounded, safe, and useful, at the intersection of math, finance, and AI.
         </div>
         <div style={{ display: "flex", gap: 16, marginTop: 48, fontSize: 26, color: "#E2EDF4" }}>
-          {[["Shift Companion", "#FF6B4A"], ["Fee Billing Migration", "#FFD23F"], ["SEC Filing RAG", "#2EC4B6"]].map(([t]) => (
+          {[["Shift Companion", "#FF6B4A"], ["Techfeed", "#FFD23F"], ["SEC Filing RAG", "#2EC4B6"]].map(([t]) => (
             <div key={t} style={{ padding: "10px 20px", border: "2px solid #2A3646", borderRadius: 999, fontWeight: 700 }}>{t}</div>
           ))}
         </div>

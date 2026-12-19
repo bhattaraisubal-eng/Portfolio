@@ -56,6 +56,7 @@ type Project = {
   impact: string[]
   demo?: string
   live?: string
+  shot?: string
 }
 
 const PROJECTS: Project[] = [
@@ -81,23 +82,9 @@ const PROJECTS: Project[] = [
     tags: ["Python", "FastAPI", "DuckDB", "Claude API", "React", "TypeScript", "Web Speech API", "Leaflet", "Evals"],
   },
   {
-    repo: "fee-billing-migration-poc",
-    color: "#FFD23F",
-    ink: "#111111",
-    impact: ["$94,239 difference fully explained", "6 defects found", "0 unexplained variances"],
-    title: "Advisory Fee Billing Migration",
-    kind: "Alteryx \u2192 SQL / Microsoft Fabric",
-    summary: "Moved a legacy fee-billing workflow from Alteryx to SQL and proved the new version matches, account by account.",
-    features: [
-      { icon: "\u2261", title: "Account-level Parity", desc: "Legacy and rebuild run on identical inputs and reconciled per account; every variance attributed to a cause" },
-      { icon: "\u26A0", title: "Six Defects Surfaced", desc: "An exceptions report that could never populate, non-monotonic tier pricing, a $2.45M client never invoiced, a double-billed account, and more" },
-      { icon: "\u2192", title: "Fabric Target Design", desc: "Lakehouse + Warehouse with T-SQL stored procedures, mapping all 13 Alteryx tools; logic verified locally to the cent" },
-      { icon: "\u25B6", title: "Repeatable Process", desc: "Seven-step migration loop with gates that send failures back to the step that can fix them" },
-    ],
-    tags: ["SQL", "T-SQL", "Microsoft Fabric", "Python", "SQLite", "Alteryx", "Data Reconciliation"],
-  },
-  {
     repo: "sec-intelligence-system",
+    live: "https://sec-intelligence-system.vercel.app",
+    shot: "/sec.jpg",
     color: "#3D5AFE",
     ink: "#FFFFFF",
     impact: ["1M+ XBRL data points", "5-way query routing", "0\u2013100 confidence scores"],
@@ -114,6 +101,7 @@ const PROJECTS: Project[] = [
   },
   {
     repo: "techfeed",
+    shot: "/techfeed.jpg",
     live: "https://techfeed-api.onrender.com",
     color: "#2EC4B6",
     ink: "#111111",
@@ -177,7 +165,6 @@ function Label({ children }: { children: React.ReactNode }) {
 }
 
 const THUMB_BG: Record<string, string> = {
-  "fee-billing-migration-poc": "from-[#1B2A3A] to-[#0E1520]",
   "sec-intelligence-system": "from-[#1D2440] to-[#0E1520]",
   techfeed: "from-[#173232] to-[#0E1520]",
 }
@@ -189,6 +176,11 @@ function Thumb({ p }: { p: Project }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.image.src} alt={p.image.alt} loading="lazy" className="h-full w-auto rounded-2xl border border-white/10 shadow-2xl shadow-black/60" />
       </div>
+    )
+  if (p.shot)
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={p.shot} alt={`Screenshot of ${p.title}`} loading="lazy" className="w-full h-full object-cover object-top" />
     )
   return (
     <div className={`w-full h-full bg-gradient-to-br ${THUMB_BG[p.repo] ?? "from-[#1B2A3A] to-[#0E1520]"} flex items-end p-6`}>
@@ -202,7 +194,7 @@ function Thumb({ p }: { p: Project }) {
 function WorkCard({ p, big = false }: { p: Project; big?: boolean }) {
   const primary = p.live ?? p.demo
   return (
-    <article className={`group ${big ? "md:col-span-3" : ""}`}>
+    <article className={`group ${big ? "md:col-span-2" : ""}`}>
       <a href={primary ?? `https://github.com/bhattaraisubal-eng/${p.repo}`} target="_blank" rel="noopener noreferrer"
         className={`block overflow-hidden rounded-lg border border-white/10 bg-[#0E1520] ${big ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[16/10]"}`}>
         <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
@@ -249,16 +241,18 @@ export default function Home() {
         <NeuralNet className="absolute inset-0 w-full h-full opacity-90" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,11,16,0.7)_0%,rgba(8,11,16,0.85)_75%)]" />
         <div className="relative z-10 text-center">
-          <Label>I build AI products that are</Label>
-          <h1 className="mt-6 text-[clamp(3.5rem,11vw,9rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em]">
-            Grounded.<br />
-            <span className="text-[#FFD23F]">Safe.</span><br />
-            Useful.
+          <Label>Hi, I&apos;m</Label>
+          <h1 className="mt-5 text-[clamp(3.25rem,10vw,8.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.04em]">
+            Subal<br />Bhattarai
           </h1>
+          <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#8A97A6]">I build AI products that are</p>
+          <p className="mt-3 text-[clamp(1.25rem,3vw,2rem)] font-bold uppercase tracking-[0.08em]">
+            Grounded<span className="text-[#8A97A6]"> &middot; </span><span className="text-[#FFD23F]">Safe</span><span className="text-[#8A97A6]"> &middot; </span>Useful
+          </p>
         </div>
         <div className="relative z-10 mt-14 w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 items-center gap-8">
           <p className="text-sm text-[#B8C4D0] leading-relaxed text-center md:text-left">
-            Voice assistants. Data migrations. Retrieval systems.<br />Every number checked against the data.
+            Voice assistants. Retrieval systems. Everyday tools.<br />Every number checked against the data.
           </p>
           <div className="flex justify-center">
             <a href="#projects" className="flex h-24 w-24 items-center justify-center rounded-full border border-white/30 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E2EDF4] transition-colors hover:border-[#FFD23F] hover:text-[#FFD23F]">
@@ -285,7 +279,7 @@ export default function Home() {
             </div>
             <p className="text-sm text-[#8A97A6] max-w-xs">Things I designed, built and measured.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
             <WorkCard p={PROJECTS[0]} big />
             {PROJECTS.slice(1).map((p) => <WorkCard key={p.repo} p={p} />)}
           </div>
