@@ -185,6 +185,9 @@ function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean 
   )
 }
 
+const STEP = 0.9
+const CYCLE = 4.2
+
 function NeuralNet() {
   const layers = [
     { x: 40, n: 3, color: "#FFD23F", label: (i: number) => `x${"₁₂₃"[i]}` },
@@ -206,9 +209,25 @@ function NeuralNet() {
             ))
           )
         )}
+        {pos.slice(0, -1).map((col, li) =>
+          col.flatMap((a, ai) =>
+            pos[li + 1].map((b, bi) =>
+              (ai + bi + li) % 2 === 0 ? (
+                <circle key={`sig-${li}-${ai}-${bi}`} r={4.5} fill="#FF6B4A" stroke="#111" strokeWidth={1.5} className="nn-signal" opacity={0}>
+                  <animateMotion dur={`${CYCLE}s`} repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes={`0;${(li * STEP) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} calcMode="linear" path={`M${a.x},${a.y} L${b.x},${b.y}`} />
+                  <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${((li + 1) * STEP - 0.05) / CYCLE};${((li + 1) * STEP) / CYCLE};1`} />
+                </circle>
+              ) : null
+            )
+          )
+        )}
         {pos.map((col, li) =>
           col.map((c, i) => (
             <g key={`${li}-${i}`}>
+              <circle cx={c.x} cy={c.y} r={17} fill="none" stroke={layers[li].color} strokeWidth={3} opacity={0} className="nn-signal">
+                <animate attributeName="r" dur={`${CYCLE}s`} repeatCount="indefinite" values="17;17;28;17" keyTimes={`0;${(li * STEP) / CYCLE};${Math.min((li * STEP + 0.5) / CYCLE, 0.99)};1`} />
+                <animate attributeName="opacity" dur={`${CYCLE}s`} repeatCount="indefinite" values="0;0;0.9;0;0" keyTimes={`0;${(li * STEP) / CYCLE};${(li * STEP + 0.05) / CYCLE};${Math.min((li * STEP + 0.5) / CYCLE, 0.99)};1`} />
+              </circle>
               <circle cx={c.x} cy={c.y} r={17} fill={layers[li].color} stroke="#111" strokeWidth={2.5} />
               {layers[li].label && (
                 <text x={c.x} y={c.y + 5} textAnchor="middle" fontSize="14" fontWeight="800" fill="#111" fontFamily="Georgia, serif" fontStyle="italic">
