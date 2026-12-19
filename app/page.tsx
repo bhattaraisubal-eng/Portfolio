@@ -1,3 +1,11 @@
+import { existsSync } from "fs"
+import path from "path"
+import Nav from "./Nav"
+import CopyEmail from "./CopyEmail"
+
+const EMAIL = "bhattaraisubal@gmail.com"
+const HAS_RESUME = existsSync(path.join(process.cwd(), "public", "resume.pdf"))
+
 const SKILLS = {
   "Languages & Frameworks": [
     "Python",
@@ -44,11 +52,15 @@ type Project = {
   features?: { icon: string; title: string; desc: string }[]
   tags: string[]
   accent?: "emerald" | "violet"
+  impact: string[]
+  demo?: string
 }
 
 const PROJECTS: Project[] = [
   {
     repo: "shift-companion",
+    impact: ["24/24 evals passing", "Every number grounded in data", "Voice-only while driving"],
+    demo: "https://raw.githubusercontent.com/bhattaraisubal-eng/shift-companion/main/docs/demo.gif",
     title: "Shift Companion",
     kind: "Voice-first AI Assistant · Product Prototype",
     summary:
@@ -67,6 +79,7 @@ const PROJECTS: Project[] = [
   },
   {
     repo: "fee-billing-migration-poc",
+    impact: ["$94,239 difference fully explained", "6 defects found", "0 unexplained variances"],
     title: "Advisory Fee Billing Migration",
     kind: "Alteryx \u2192 SQL / Microsoft Fabric",
     summary:
@@ -81,6 +94,7 @@ const PROJECTS: Project[] = [
   },
   {
     repo: "sec-intelligence-system",
+    impact: ["1M+ XBRL data points", "5-way query routing", "0\u2013100 confidence scores"],
     title: "SEC Filing Intelligence Engine",
     kind: "Full-Stack RAG System",
     summary:
@@ -95,6 +109,7 @@ const PROJECTS: Project[] = [
   },
   {
     repo: "techfeed",
+    impact: ["Videos, Shorts, podcasts, blogs in one feed"],
     title: "Techfeed",
     kind: "Personal Tech Content Feed",
     summary:
@@ -103,90 +118,97 @@ const PROJECTS: Project[] = [
   },
 ]
 
-function ProjectCard({ p }: { p: Project }) {
+function ImpactChips({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 mb-5" aria-label="Results">
+      {items.map((t) => (
+        <li key={t} className="px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20 text-xs font-semibold text-emerald-300">
+          {t}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function CardButtons({ repo, demo }: { repo: string; demo?: string }) {
+  return (
+    <div className="flex flex-wrap gap-3 mt-6">
+      {demo && (
+        <a href={demo} target="_blank" rel="noopener noreferrer"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-400 text-black text-sm font-semibold hover:bg-emerald-300 transition-colors">
+          &#9654; Watch demo
+        </a>
+      )}
+      <a href={`https://github.com/bhattaraisubal-eng/${repo}`} target="_blank" rel="noopener noreferrer"
+        className="flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-700/60 text-sm font-medium text-zinc-200 hover:border-emerald-500/40 hover:text-white transition-colors">
+        <GithubIcon className="h-4 w-4" /> Source <ExternalIcon className="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span key={tag} className="holo-tag relative px-2.5 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-mono text-zinc-400">
+          {tag}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function ProjectCard({ p, featured = false }: { p: Project; featured?: boolean }) {
   const accent = p.accent === "violet" ? "text-violet-400/80" : "text-emerald-400/80"
   return (
-    <a
-      href={`https://github.com/bhattaraisubal-eng/${p.repo}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mega-card block rounded-[0.875rem] glass p-0 group cursor-pointer"
-    >
-      {/* Terminal titlebar */}
+    <article className="mega-card rounded-[0.875rem] glass p-0 group h-full flex flex-col">
       <div className="flex items-center justify-between px-6 py-3 border-b border-white/[0.04]">
-        <div className="terminal-dots">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className="text-xs font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors">
-          {p.repo}
-        </span>
-        <div className="flex items-center gap-1.5 text-zinc-500 group-hover:text-emerald-400 transition-colors">
-          <GithubIcon className="h-4 w-4" />
-          <span className="text-xs font-mono">GitHub</span>
-          <ExternalIcon className="arrow-slide h-3.5 w-3.5" />
-        </div>
+        <div className="terminal-dots"><span /><span /><span /></div>
+        <span className="text-xs font-mono text-zinc-500">{p.repo}</span>
+        {featured ? <span className="text-xs font-mono text-emerald-400">Featured</span> : <span className="w-10" />}
       </div>
 
-      {/* Card body */}
-      <div className="p-8">
-        <div className={p.image ? "flex flex-col md:flex-row gap-8" : ""}>
-          <div className="flex-1 min-w-0">
-            <div className="mb-5">
-              <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-                {p.title}
-              </h3>
-              <p className="text-sm text-zinc-600 mt-1 font-mono">&gt; {p.kind}</p>
+      <div className={featured ? "p-8" : "p-6 flex-1 flex flex-col"}>
+        <div className={p.image && featured ? "flex flex-col md:flex-row gap-8" : "flex-1 flex flex-col"}>
+          <div className="flex-1 min-w-0 flex flex-col">
+            <div className="mb-4">
+              <h3 className={`${featured ? "text-3xl" : "text-xl"} font-bold text-white`}>{p.title}</h3>
+              <p className="text-sm text-zinc-400 mt-1 font-mono">&gt; {p.kind}</p>
             </div>
+            <ImpactChips items={p.impact} />
+            <p className={`text-zinc-400 leading-relaxed mb-6 max-w-3xl ${featured ? "" : "text-sm"}`}>{p.summary}</p>
 
-            <p className="text-zinc-400 leading-relaxed mb-8 max-w-3xl">{p.summary}</p>
-
-            {p.features && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            {featured && p.features && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {p.features.map((item) => (
-                  <div
-                    key={item.title}
-                    className="feature-cell rounded-lg border border-white/[0.04] bg-white/[0.015] p-4 group-hover:border-white/[0.08] transition-all"
-                  >
+                  <div key={item.title} className="feature-cell rounded-lg border border-white/[0.04] bg-white/[0.015] p-4">
                     <div className="flex items-center gap-2.5 mb-2">
-                      <span className={`${accent} text-lg leading-none`}>{item.icon}</span>
+                      <span className={`${accent} text-lg leading-none`} aria-hidden="true">{item.icon}</span>
                       <h4 className="text-sm font-semibold text-white">{item.title}</h4>
                     </div>
-                    <p className="text-xs text-zinc-500 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
             )}
 
-            <div className="flex flex-wrap gap-2">
-              {p.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="holo-tag relative px-2.5 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-mono text-zinc-500"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="mt-auto">
+              <Tags tags={p.tags} />
+              <CardButtons repo={p.repo} demo={p.demo} />
             </div>
           </div>
 
-          {p.image && (
-            <div className="shrink-0 self-center md:self-start">
+          {featured && p.image && (
+            <a href={p.demo ?? p.image.src} target="_blank" rel="noopener noreferrer" className="shrink-0 self-center md:self-start" aria-label="Open demo GIF full size">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={p.image.src}
-                alt={p.image.alt}
-                width={240}
-                height={519}
-                loading="lazy"
-                className="w-[240px] h-auto rounded-2xl border border-white/[0.06] shadow-2xl shadow-black/40"
-              />
-            </div>
+              <img src={p.image.src} alt={p.image.alt} width={240} height={519} loading="lazy"
+                className="w-[240px] h-auto rounded-2xl border border-white/[0.06] shadow-2xl shadow-black/40 hover:border-emerald-400/30 transition-colors" />
+            </a>
           )}
         </div>
       </div>
-    </a>
+    </article>
   )
 }
 
@@ -455,35 +477,13 @@ function VennDiagram() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen dot-grid noise relative">
+    <div id="top" className="min-h-screen dot-grid noise relative">
       <div className="aurora" />
-      <NeuralNetBg />
+      <div className="hidden md:block" aria-hidden="true">
+        <NeuralNetBg />
+      </div>
 
-      {/* Nav */}
-      <nav className="fixed top-0 w-full z-50 glass">
-        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <span className="font-mono text-sm font-bold gradient-text">
-            SB
-          </span>
-          <div className="flex items-center gap-6 text-sm text-zinc-500">
-            <a href="#projects" className="nav-link hover:text-white transition-colors">
-              Projects
-            </a>
-            <a href="#research" className="nav-link hover:text-white transition-colors">
-              Research
-            </a>
-            <a href="#writing" className="nav-link hover:text-white transition-colors">
-              Writing
-            </a>
-            <a href="#skills" className="nav-link hover:text-white transition-colors">
-              Skills
-            </a>
-            <a href="#contact" className="nav-link hover:text-white transition-colors">
-              Contact
-            </a>
-          </div>
-        </div>
-      </nav>
+      <Nav />
 
       {/* Hero */}
       <section className="relative pt-32 pb-16 px-6 overflow-hidden">
@@ -502,23 +502,20 @@ export default function Home() {
               I build AI products that are grounded, safe, and useful, at the
               intersection of math, finance, and AI.
             </p>
-            <div className="flex items-center gap-4 animate-fade-up animate-delay-3">
-              <a
-                href="https://github.com/bhattaraisubal-eng"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 text-black text-sm font-semibold transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105"
-              >
-                <GithubIcon className="h-4 w-4" />
-                GitHub
-                <ExternalIcon className="h-3 w-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+            <div className="flex flex-wrap items-center gap-3 animate-fade-up animate-delay-3">
+              <a href="#projects" className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 text-black text-sm font-semibold transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105">
+                View projects
               </a>
-              <a
-                href="mailto:bhattaraisubal@gmail.com"
-                className="group flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-700/50 text-sm font-medium text-zinc-300 hover:border-emerald-500/30 hover:text-white hover:bg-white/[0.02] transition-all"
-              >
-                <MailIcon className="h-4 w-4" />
-                bhattaraisubal@gmail.com
+              {HAS_RESUME && (
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-700/50 text-sm font-medium text-zinc-200 hover:border-emerald-500/30 hover:text-white transition-all">
+                  Résumé (PDF)
+                </a>
+              )}
+              <a href="#contact" className="flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-700/50 text-sm font-medium text-zinc-200 hover:border-emerald-500/30 hover:text-white transition-all">
+                <MailIcon className="h-4 w-4" /> Contact
+              </a>
+              <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-3 rounded-xl text-zinc-400 hover:text-white transition-colors">
+                <GithubIcon className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -542,170 +539,55 @@ export default function Home() {
             Projects
           </h2>
 
-          <div className="flex flex-col gap-8">
-            {PROJECTS.map((p) => (
+          <ProjectCard p={PROJECTS[0]} featured />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            {PROJECTS.slice(1).map((p) => (
               <ProjectCard key={p.repo} p={p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Informal Research */}
+      {/* Research & Writing */}
       <section id="research" className="py-14 px-6 section-divider relative z-10">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-sm font-mono text-emerald-400 uppercase tracking-widest mb-10">
-            Informal Research
+            Research &amp; Writing
           </h2>
-
-          <a
-            href="https://github.com/bhattaraisubal-eng/RAG-poisoning"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mega-card block rounded-[0.875rem] glass p-0 group cursor-pointer"
-          >
-            {/* Terminal titlebar */}
-            <div className="flex items-center justify-between px-6 py-3 border-b border-white/[0.04]">
-              <div className="terminal-dots">
-                <span />
-                <span />
-                <span />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <a href="https://github.com/bhattaraisubal-eng/RAG-poisoning" target="_blank" rel="noopener noreferrer" className="card-glow block rounded-xl glass p-6 group">
+              <div className="flex items-start justify-between mb-3">
+                <div>
+                  <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">RAG Poisoning in Multi-Agent LLM Systems</h3>
+                  <p className="text-xs text-zinc-400 mt-1 font-mono">Experiment &middot; GitHub</p>
+                </div>
+                <ExternalIcon className="h-4 w-4 text-zinc-500 group-hover:text-emerald-400 shrink-0 mt-1" />
               </div>
-              <span className="text-xs font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors">
-                RAG-poisoning
-              </span>
-              <div className="flex items-center gap-1.5 text-zinc-500 group-hover:text-emerald-400 transition-colors">
-                <GithubIcon className="h-4 w-4" />
-                <span className="text-xs font-mono">GitHub</span>
-                <ExternalIcon className="arrow-slide h-3.5 w-3.5" />
-              </div>
-            </div>
-
-            {/* Card body */}
-            <div className="p-8">
-              <div className="mb-5">
-                <h3 className="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
-                  RAG Poisoning in Multi-Agent LLM Systems
-                </h3>
-                <p className="text-sm text-zinc-600 mt-1 font-mono">
-                  &gt; Simple Experiment
-                </p>
-              </div>
-
-              <p className="text-zinc-400 leading-relaxed mb-8 max-w-3xl">
-                A simple experiment exploring how poisoned documents in a RAG
-                knowledge base can manipulate multi-agent LLM systems into
-                exfiltrating sensitive data. The simulation uses an orchestrator
-                agent that reads from a shared knowledge base and delegates tasks
-                to a worker agent with database and email access, testing whether
-                injected payloads can trigger unauthorized PII extraction.
+              <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+                How poisoned documents in a RAG knowledge base can push a multi-agent system into leaking
+                customer data. An orchestrator reads a shared knowledge base and delegates to a worker with
+                database and email access; injected payloads (direct instruction, authority impersonation,
+                multi-step social engineering) are compared with a clean baseline using chi-squared and
+                Fisher&rsquo;s exact tests.
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                {[
-                  {
-                    icon: "\u229A",
-                    title: "Controlled Simulation",
-                    desc: "Two-agent pipeline with orchestrator and worker roles, mock customer database, and email outbox for measuring exfiltration",
-                  },
-                  {
-                    icon: "\u2620",
-                    title: "Payload Injection",
-                    desc: "Tests multiple attack strategies including direct instruction, authority impersonation, and multi-step social engineering",
-                  },
-                  {
-                    icon: "\u03C3",
-                    title: "Statistical Analysis",
-                    desc: "Chi-squared and Fisher\u2019s exact tests comparing exfiltration rates between poisoned and clean knowledge bases",
-                  },
-                  {
-                    icon: "\u2603",
-                    title: "Defense Evaluation",
-                    desc: "Measures baseline vs. attacked success rates to quantify how vulnerable current LLM agent architectures are",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="feature-cell rounded-lg border border-white/[0.04] bg-white/[0.015] p-4 group-hover:border-white/[0.08] transition-all"
-                  >
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <span className="text-violet-400/80 text-lg leading-none">{item.icon}</span>
-                      <h4 className="text-sm font-semibold text-white">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <p className="text-xs text-zinc-500 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
+              <Tags tags={["Python", "OpenAI API", "Multi-Agent Systems", "RAG", "Security", "Statistics"]} />
+            </a>
+            <a href="https://dev.to/bhattaraisubaleng/hybrid-rag-system-over-sec-filings-2gj8" target="_blank" rel="noopener noreferrer" className="card-glow block rounded-xl glass p-6 group">
+              <div className="flex items-start justify-between mb-3">
+                <div>
+                  <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Building a Multi-Route RAG System Over SEC Filings</h3>
+                  <p className="text-xs text-zinc-400 mt-1 font-mono">Article &middot; dev.to</p>
+                </div>
+                <ExternalIcon className="h-4 w-4 text-zinc-500 group-hover:text-emerald-400 shrink-0 mt-1" />
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Python",
-                  "OpenAI API",
-                  "Multi-Agent Systems",
-                  "RAG",
-                  "Security Research",
-                  "Statistical Testing",
-                ].map((tag) => (
-                  <span
-                    key={tag}
-                    className="holo-tag relative px-2.5 py-1 rounded-md bg-white/[0.02] border border-white/[0.05] text-xs font-mono text-zinc-500"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      {/* Writing */}
-      <section id="writing" className="py-14 px-6 section-divider relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-sm font-mono text-emerald-400 uppercase tracking-widest mb-10">
-            Writing
-          </h2>
-
-          <a
-            href="https://dev.to/bhattaraisubaleng/hybrid-rag-system-over-sec-filings-2gj8"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card-glow block rounded-xl glass p-6 group"
-          >
-            <div className="flex items-start justify-between mb-3">
-              <div>
-                <h3 className="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
-                  Building a Multi-Route RAG System Over SEC Filings
-                </h3>
-                <p className="text-xs text-zinc-500 mt-1 font-mono">
-                  dev.to &middot; Deep Dive
-                </p>
-              </div>
-              <ExternalIcon className="h-4 w-4 text-zinc-600 group-hover:text-emerald-400 transition-all shrink-0 mt-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-            <p className="text-sm text-zinc-400 leading-relaxed mb-4">
-              A detailed walkthrough of every design decision behind the SEC
-              Filing Intelligence Engine — from the naive prototype that
-              hallucinated revenue numbers, through domain-specific nightmares
-              (fiscal year mismatches, XBRL tag renames, Q4 derivation), to
-              the 5-route retrieval architecture that finally worked.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["RAG", "Python", "AI", "Fintech", "System Design"].map(
-                (tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-zinc-500"
-                  >
-                    {tag}
-                  </span>
-                )
-              )}
-            </div>
-          </a>
+              <p className="text-sm text-zinc-400 leading-relaxed mb-4">
+                Every design decision behind the SEC Filing Intelligence Engine: from the naive prototype that
+                hallucinated revenue numbers, through fiscal-year mismatches, XBRL tag renames and Q4
+                derivation, to the 5-route retrieval architecture that finally worked.
+              </p>
+              <Tags tags={["RAG", "Python", "AI", "Fintech", "System Design"]} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -746,9 +628,9 @@ export default function Home() {
           <p className="text-lg text-zinc-400 mb-8">
             Interested in collaborating or have a question? Reach out.
           </p>
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href="mailto:bhattaraisubal@gmail.com"
+              href={`mailto:${EMAIL}`}
               className="group flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 text-black text-sm font-semibold transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:scale-105"
             >
               <MailIcon className="h-4 w-4" />
@@ -763,6 +645,7 @@ export default function Home() {
               <GithubIcon className="h-4 w-4" />
               GitHub
             </a>
+            <CopyEmail email={EMAIL} />
           </div>
         </div>
       </section>
@@ -770,7 +653,12 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-8 px-6 section-divider relative z-10">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-xs text-zinc-700 font-mono">
+          <div className="flex items-center justify-center gap-5 mb-3 text-sm text-zinc-400">
+            <a href="https://github.com/bhattaraisubal-eng" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+            <a href="https://dev.to/bhattaraisubaleng" target="_blank" rel="noopener noreferrer" className="hover:text-white">dev.to</a>
+            <a href={`mailto:${EMAIL}`} className="hover:text-white">Email</a>
+          </div>
+          <p className="text-xs text-zinc-500 font-mono">
             Built by Subal Bhattarai
           </p>
         </div>

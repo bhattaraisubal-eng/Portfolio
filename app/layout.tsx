@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://subal-b.vercel.app"),
   title: "Subal Bhattarai | AI Products & Engineering",
   description:
     "Portfolio of Subal Bhattarai: grounded, safe, useful AI products at the intersection of math, finance, and AI.",
