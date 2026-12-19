@@ -238,9 +238,6 @@ function NeuralNet() {
           ))
         )}
       </svg>
-      <figcaption className="mt-3 text-center font-serif italic text-sm sm:text-lg whitespace-nowrap">
-        &#375; = &sigma;(W<sub>3</sub>&thinsp;&sigma;(W<sub>2</sub>&thinsp;&sigma;(W<sub>1</sub>x + b<sub>1</sub>) + b<sub>2</sub>) + b<sub>3</sub>)
-      </figcaption>
     </figure>
   )
 }
