@@ -55,6 +55,7 @@ type Project = {
   ink: string
   impact: string[]
   demo?: string
+  live?: string
 }
 
 const PROJECTS: Project[] = [
@@ -113,6 +114,7 @@ const PROJECTS: Project[] = [
   },
   {
     repo: "techfeed",
+    live: "https://techfeed-api.onrender.com",
     color: "#2EC4B6",
     ink: "#111111",
     impact: ["4 content types, 1 feed"],
@@ -148,12 +150,17 @@ function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean 
         <div className="flex-1 min-w-0 flex flex-col">
           <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-80 mb-3">{p.kind}</p>
           <h3 className={`${featured ? "text-4xl md:text-6xl" : "text-3xl"} font-black tracking-tight leading-[0.95] mb-5`}>
-            {p.title}
+            {p.live ? <a href={p.live} target="_blank" rel="noopener noreferrer" className="hover:underline decoration-4 underline-offset-4">{p.title}</a> : p.title}
           </h3>
           <p className={`${featured ? "text-lg" : "text-base"} leading-relaxed mb-6 max-w-2xl font-medium`}>{p.summary}</p>
 
           <div className="mt-auto">
             <div className="flex flex-wrap gap-3">
+              {p.live && (
+                <a href={p.live} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#111] text-white`}>
+                  Open app <Arrow />
+                </a>
+              )}
               {p.demo && (
                 <a href={p.demo} target="_blank" rel="noopener noreferrer" className={`${btn} bg-[#111] text-white`}>
                   &#9654; Watch demo
