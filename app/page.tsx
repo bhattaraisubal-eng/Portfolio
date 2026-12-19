@@ -267,15 +267,12 @@ export default function Home() {
           <p className="inline-block mb-6 px-4 py-1.5 rounded-full bg-[#FFD23F] border-2 border-[#111] text-sm font-bold">
             Hi, I&apos;m Subal
           </p>
-          <h1 className="text-[clamp(2.75rem,6.5vw,5.75rem)] font-black tracking-tighter leading-[1.04] mb-8">
+          <h1 className="text-[clamp(2.75rem,6.5vw,5.75rem)] font-black tracking-tighter leading-[1.04] mb-10">
             I build AI products that are{" "}
             <span className="bg-[#FF6B4A] px-2 rounded-xl [box-decoration-break:clone]">grounded</span>,{" "}
             <span className="bg-[#2EC4B6] px-2 rounded-xl [box-decoration-break:clone]">safe</span>, and{" "}
             <span className="bg-[#FFD23F] px-2 rounded-xl [box-decoration-break:clone]">useful</span>.
           </h1>
-          <p className="text-xl md:text-2xl font-medium text-[#333] max-w-2xl mb-10">
-            Working at the intersection of math, finance, and AI.
-          </p>
           <div className="flex flex-wrap gap-3">
             <a href="#projects" className={`${btn} bg-[#111] text-white`}>View projects <Arrow /></a>
             {HAS_RESUME && (
