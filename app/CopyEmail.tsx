@@ -12,10 +12,10 @@ export default function CopyEmail({ email }: { email: string }) {
         setCopied(true)
         setTimeout(() => setCopied(false), 2000)
       }}
-      className="px-4 py-3 rounded-xl border border-zinc-700/50 text-sm font-medium text-zinc-300 hover:border-emerald-500/30 hover:text-white transition-all"
+      className="inline-flex items-center px-5 py-3 rounded-xl border-2 border-[#FFF8EE] bg-[#FFF8EE] text-[#111] font-bold text-sm transition-transform hover:-translate-y-0.5"
       aria-live="polite"
     >
-      {copied ? "Copied" : "Copy email"}
+      {copied ? "Copied!" : "Copy email"}
     </button>
   )
 }

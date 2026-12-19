@@ -33,21 +33,21 @@ export default function Nav() {
       href={`#${l.id}`}
       onClick={() => setOpen(false)}
       aria-current={active === l.id ? "true" : undefined}
-      className={`nav-link transition-colors hover:text-white ${active === l.id ? "active text-white" : ""} ${mobile ? "block py-3 text-base" : ""}`}
+      className={`px-3 py-1.5 rounded-full border-2 transition-colors ${active === l.id ? "bg-[#FFD23F] border-[#111]" : "border-transparent hover:border-[#111]"} ${mobile ? "block py-3 text-base" : ""}`}
     >
       {l.label}
     </a>
   )
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass" aria-label="Main">
+    <nav className="fixed top-0 w-full z-50 bg-[#FFF8EE]/95 backdrop-blur-sm border-b-2 border-[#111]" aria-label="Main">
       <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-        <a href="#top" className="font-mono text-sm font-bold gradient-text">SB</a>
-        <div className="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#top" className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6B4A] border-2 border-[#111] text-sm font-black text-[#111]">SB</a>
+        <div className="hidden sm:flex items-center gap-2 text-sm font-bold text-[#111]">
           {LINKS.map((l) => link(l))}
         </div>
         <button
-          className="sm:hidden -mr-2 p-2 text-zinc-300"
+          className="sm:hidden -mr-2 p-2 text-[#111]"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -58,7 +58,7 @@ export default function Nav() {
         </button>
       </div>
       {open && (
-        <div className="sm:hidden px-6 pb-4 text-zinc-300 border-t border-white/[0.04] bg-[#0a0a0a]">
+        <div className="sm:hidden px-6 pb-4 text-[#111] font-bold border-t-2 border-[#111] bg-[#FFF8EE] space-y-1">
           {LINKS.map((l) => link(l, true))}
         </div>
       )}

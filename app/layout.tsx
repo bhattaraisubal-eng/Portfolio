@@ -34,7 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-[#ededed]`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#FFF8EE] text-[#111]`}
       >
         {children}
       </body>
