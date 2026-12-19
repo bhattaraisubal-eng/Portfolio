@@ -66,8 +66,7 @@ const PROJECTS: Project[] = [
     demo: "https://raw.githubusercontent.com/bhattaraisubal-eng/shift-companion/main/docs/demo.gif",
     title: "Shift Companion",
     kind: "Voice-first AI Assistant · Product Prototype",
-    summary:
-      "A multimodal companion for ride-hail drivers that is proactive, safe to use while driving, and grounded in data. It speaks up at the right moment (events letting out, busier zones, breaks, earnings goal), answers by voice in two sentences or less while moving, and never acts without a spoken \u201cyes.\u201d Every number it says is checked against the data before the driver hears it.",
+    summary: "A voice assistant for ride-hail drivers that suggests where to go, answers by voice while driving, and only states numbers backed by data.",
     image: {
       src: "https://raw.githubusercontent.com/bhattaraisubal-eng/shift-companion/main/docs/demo.gif",
       alt: "Demo: a proactive event tip on a street map heatmap, driving mode speaking the tip, a voice answer with confidence and source, a spoken yes, a route along streets, and the trip pay explanation",
@@ -87,8 +86,7 @@ const PROJECTS: Project[] = [
     impact: ["$94,239 difference fully explained", "6 defects found", "0 unexplained variances"],
     title: "Advisory Fee Billing Migration",
     kind: "Alteryx \u2192 SQL / Microsoft Fabric",
-    summary:
-      "Migrated an undocumented Alteryx fee-billing workflow to SQL and proved parity account by account before cutover. Every dollar of the $94,239 difference between legacy and rebuild traces to a specific, documented decision, with zero unexplained variances.",
+    summary: "Moved a legacy fee-billing workflow from Alteryx to SQL and proved the new version matches, account by account.",
     features: [
       { icon: "\u2261", title: "Account-level Parity", desc: "Legacy and rebuild run on identical inputs and reconciled per account; every variance attributed to a cause" },
       { icon: "\u26A0", title: "Six Defects Surfaced", desc: "An exceptions report that could never populate, non-monotonic tier pricing, a $2.45M client never invoiced, a double-billed account, and more" },
@@ -104,8 +102,7 @@ const PROJECTS: Project[] = [
     impact: ["1M+ XBRL data points", "5-way query routing", "0\u2013100 confidence scores"],
     title: "SEC Filing Intelligence Engine",
     kind: "Full-Stack RAG System",
-    summary:
-      "AI-powered retrieval-augmented generation system for querying SEC EDGAR filings using natural language. Covers the top 10 S&P 500 companies with 1M+ structured XBRL data points and semantic vector search across 10-K and 10-Q filings from 2010 to present.",
+    summary: "Ask questions about SEC filings in plain English and get answers with sources.",
     features: [
       { icon: "\u2192", title: "5-Way Query Routing", desc: "Intelligent classification routes queries to metric lookup, timeseries, narrative search, hybrid, or full statement retrieval" },
       { icon: "\u2261", title: "Vector + Relational Retrieval", desc: "pgvector cosine similarity search with cross-encoder reranking, combined with structured XBRL financial data" },
@@ -118,11 +115,10 @@ const PROJECTS: Project[] = [
     repo: "techfeed",
     color: "#2EC4B6",
     ink: "#111111",
-    impact: ["Videos, Shorts, podcasts, blogs in one feed"],
+    impact: ["4 content types, 1 feed"],
     title: "Techfeed",
     kind: "Personal Tech Content Feed",
-    summary:
-      "One feed for the tech content I follow: videos, Shorts, podcasts and blogs in tabs, with search, channel filters, saved and seen items, an in-page YouTube and Spotify player, and a swipeable Shorts viewer. Deployed on Render.",
+    summary: "One feed for the tech videos, podcasts and blogs I follow.",
     tags: ["Python", "FastAPI", "React", "Render"],
   },
 ]
@@ -163,17 +159,6 @@ function ProjectBlock({ p, featured = false }: { p: Project; featured?: boolean 
             ))}
           </ul>
           <p className={`${featured ? "text-lg" : "text-base"} leading-relaxed mb-6 max-w-2xl font-medium`}>{p.summary}</p>
-
-          {featured && p.features && (
-            <div className="grid sm:grid-cols-2 gap-3 mb-6">
-              {p.features.map((f) => (
-                <div key={f.title} className="rounded-2xl bg-[#FFF8EE] text-[#111] border-2 border-[#111] p-4">
-                  <h4 className="font-black text-sm mb-1">{f.title}</h4>
-                  <p className="text-sm leading-snug text-[#333]">{f.desc}</p>
-                </div>
-              ))}
-            </div>
-          )}
 
           <div className="mt-auto">
             <p className="text-sm font-semibold opacity-90 mb-5">{p.tags.join(" · ")}</p>
